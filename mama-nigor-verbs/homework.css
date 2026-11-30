@@ -3,3 +3,32 @@ body{min-width:280px}button,a{touch-action:manipulation}.site-header{justify-con
 .topic-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 22px}.topic-index button{border:0;border-top:2px solid var(--line);background:transparent;padding:11px 4px;text-align:left;font-weight:600;font-size:1rem}.topic-index button[aria-pressed=true]{color:var(--blue-dark);border-color:var(--blue)}.topic-spread{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.theory-box{padding:17px 19px;border:1px solid #dedde2;border-radius:13px;background:white}.theory-box h3{margin:0 0 8px;font-size:1.23rem}.formula-card{margin:10px 0;padding:13px 15px;border-radius:10px;background:#f0f1fb;font-weight:670;line-height:1.5}.pill-block{display:inline-flex;align-items:center;margin:3px 3px 3px 0;border:1px solid #d4d3da;border-radius:8px;background:white;padding:5px 9px;font-weight:640}.pill-block.be{background:var(--blue);border-color:var(--blue);color:white}.theory-table{width:100%;border-collapse:collapse;margin-top:8px}.theory-table th,.theory-table td{text-align:left;border-bottom:1px solid var(--line);padding:7px 5px}.theory-table th{font-size:.85rem;color:var(--muted);font-weight:550}.ex-row{padding:8px 0;border-top:1px solid var(--line)}.ex-row strong{font-size:1.07rem;display:block}.ex-row small{font-size:.93rem;color:var(--muted)}.quick{margin:14px 0;padding:14px 18px;background:#f1f3fb;border-radius:8px}.quick summary{cursor:pointer;font-weight:590;min-height:25px}.quick-row{margin:14px 0}.quick-answers{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}.quick-answers button{font-size:.94rem;min-height:40px}.quick-row .hw-feedback{margin-top:5px}.library .theory-demo{max-width:none;margin:12px 0 4px}.library .theory-track{padding-top:30px}.library .theory-status,.library .theory-step{min-height:0}.library .theory-sentence{flex-wrap:wrap}.library .theory-demo button{padding:9px 16px;border:1px solid #ced5ed;border-radius:22px;background:white;color:var(--blue-dark);font-weight:600}.library .theory-before{flex-wrap:wrap}.hw-report .scorebox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}.scorebox article{padding:16px 0;border-top:3px solid var(--blue)}.scorebox h3{font-size:1.35rem}.reporttext{width:100%;min-height:160px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:1rem}.report-note{font-size:.91rem;color:var(--muted);min-height:1.3em}.practice-optional{color:var(--muted);font-size:.95rem}.day-card .day-description{min-height:0}.done-mark{color:var(--green);font-weight:600}.storage-message{min-height:1.35em}.site-footer{display:flex;justify-content:space-between}
 @media(max-width:700px){.site-header{gap:10px;padding:0 15px;min-height:55px;height:auto}.header-profile span{display:none}.header-profile button{padding:5px 9px}.intro{gap:9px;padding-top:18px}.hw-tabs{gap:3px;margin-bottom:18px}.hw-tabs a{font-size:.85rem;padding:7px 3px;line-height:1.3}.hw-tabs small{font-size:.72rem}.topic-index{grid-template-columns:1fr 1fr;gap:4px 9px}.topic-spread{grid-template-columns:1fr}.day-cards{gap:20px}.word-index>div{grid-template-columns:minmax(60px,.5fr) minmax(61px,.48fr) minmax(74px,1fr) auto;gap:4px}.word-index .extra-slow{display:none}.word-index .audio-controls .audio-button{padding:6px 9px}.hw-options{grid-template-columns:1fr}.study-stage{margin-top:0}.hw-task .memory-model{padding:19px 22px}.topic-index button{min-height:40px}.hw-report .scorebox{grid-template-columns:1fr;gap:5px}}
 @media(max-width:480px){.header-note{display:none}.header-profile{margin-left:auto}.header-profile:before{content:"Кто учится";font-size:.76rem;color:var(--muted);padding-right:3px}.completion-count{padding-top:0}.hw-tabs a{font-size:.8rem}.hw-tabs small{font-size:.69rem}.word-index>div{grid-template-columns:66px 1fr auto;row-gap:0}.word-index .ipa{grid-column:1;grid-row:2;font-size:.8rem}.word-index .wmean{grid-column:2;grid-row:1/3}.word-index .audio-controls{grid-column:3;grid-row:1/3}.day-card+.day-card{padding-left:0;border-left:0}.hw-input .button{width:100%}.theory-box{padding:13px}.theory-token{font-size:1.25rem}.header-profile button{min-height:39px}}
+.report-delivery {
+  margin: 15px 0 16px;
+  padding: 17px 20px;
+  background: var(--soft);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 6px 6px 0;
+}
+.delivery-caption {font-weight: 650; font-size: 1.15rem;}
+.delivery-actions, .retry-actions {display: flex; align-items: center; flex-wrap: wrap; gap: 7px 15px;}
+.delivery-actions {margin-top: 9px;}
+.delivery-help {margin: 7px 0 0; font-size: .95rem; color: var(--muted);}
+.delivery-preview, .review-details {margin-top: 10px;}
+.delivery-preview summary, .review-details summary {min-height: 38px; padding: 8px 0; cursor: pointer; font-weight: 550;}
+.delivery-preview summary {font-size: .92rem;}
+.delivery-preview .reporttext {display: block; margin: 5px 0; background: white;}
+.report-note:empty {display: none;}
+.report-note:not(:empty) {margin-top: 8px;}
+.retry-actions {margin: 12px 0 9px;}
+.hw-report .day-score {grid-template-columns: 1fr;}
+.review-details {border-top: 1px solid var(--line);}
+.review-details ol {padding-left: 1.6rem;}
+.review-details li, .review-item {padding: 6px 0;}
+.review-item + .review-item {border-top: 1px solid var(--line);}
+.hw-report .scorebox article > .button {margin-top: 10px;}
+@media (max-width:480px) {
+  .report-delivery {padding: 13px;}
+  .delivery-actions, .retry-actions {gap: 5px 9px;}
+  .report-delivery .button {text-align: center;}
+}

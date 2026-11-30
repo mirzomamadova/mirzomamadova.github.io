@@ -1,6 +1,7 @@
 "use strict";
 
 const PEOPLE = { nigor: "Нигор", mama: "Мама" };
+const TEACHER_TELEGRAM = "sitoshik";
 const PREFIX = "en-seven-verbs.v1.";
 const el = id => document.getElementById(id);
 const escapeText = str => String(str).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
@@ -43,20 +44,46 @@ function optionsFor(word) {
   const others = shuffled(ALL_WORDS.filter(x => x !== word && x !== pair));
   return shuffled([word, ...(pair ? [pair, others[0]] : others.slice(0,2))]);
 }
+function stagesFor(n,run) {
+  return run.selection ? DAYS[n].steps.filter(stage => run.selection[stage]?.length) : DAYS[n].steps;
+}
 function makeRound(s,n) {
-  const stage = DAYS[n].steps[s.phase];
-  s.queue = stage === "study" ? [...ALL_WORDS] : shuffled(ALL_WORDS);
+  const stage = stagesFor(n,s)[s.phase];
+  const words = s.selection?.[stage] || ALL_WORDS;
+  s.queue = stage === "study" ? [...words] : shuffled(words);
   s.turn = 0;
   s.feedback = null;
   s.typed = "";
   s.options = optionsFor(s.queue[0]);
 }
-function blankDay(n) {
+function blankDay(n,kind,selection) {
   const s = {phase:0, queue:[], first:{}, missed:[], done:false, turn:0, attempts:0, feedback:null, typed:"", finished:""};
+  if (kind) {
+    s.kind=kind;
+    s.id=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+    if (selection) s.selection=selection;
+  }
   makeRound(s,n);
   return s;
 }
 function stateFor(n) { return read(dayKey(n)); }
+function runFor(n) {
+  const day=stateFor(n);
+  return day?.draft || day;
+}
+function saveRun(n,run) {
+  const day=stateFor(n);
+  if (!run.kind) {
+    if (!day?.done) save(dayKey(n),run);
+    return;
+  }
+  if (day?.draft?.id!==run.id) return;
+  if (run.done) {
+    (day.repeats ||= []).push({kind:run.kind, first:run.first, wrong:run.wrong, finished:run.finished});
+    delete day.draft;
+  } else day.draft=run;
+  save(dayKey(n),day);
+}
 function ensureDay(n) {
   let s = stateFor(n);
   if (!s) { s=blankDay(n); save(dayKey(n),s); }
@@ -68,7 +95,7 @@ function currentRoute() {
   return /^(plan|words|report|theory(?:-(positive|negative|yesno|wh))?|day-[12])$/.test(raw) ? raw : "plan";
 }
 const dayFromRoute = () => Number((/^day-([12])$/.exec(currentRoute())||[])[1]) || 0;
-const taskId = (n,s) => [pupil,n,s.phase,s.turn].join(".");
+const taskId = (n,s) => [pupil,n,s.id||"first",s.phase,s.turn].join(".");
 const practiced = s => !!s && (s.attempts>0 || s.turn>0 || s.phase>0 || s.done);
 function stopAudio() {
   audioSequence++;
@@ -88,14 +115,14 @@ function renderPlan() {
   drawIntro("Выучи семь глаголов","Выбери своё имя вверху. Сегодня послушай и прочитай слова, а завтра попробуй написать их по памяти.",true);
   const cards=[1,2].map(n=>{
     const d=DAYS[n], s=stateFor(n);
-    const label=s?.done?"Посмотреть результат":practiced(s)?"Продолжить день "+n:"Начать день "+n;
+    const label=s?.draft?"Продолжить повторение":s?.done?"Посмотреть результат":practiced(s)?"Продолжить день "+n:"Начать день "+n;
     return `<article class="day-card"><div class="day-date"><h2>День ${n}</h2><span>${d.minutes}</span></div><h3>${d.title}</h3><p class="day-description">${d.goal}</p><ol class="timed-steps">${d.plan.map(([time,title])=>`<li><b>${time}</b><span>${title}</span></li>`).join("")}</ol>${link("day-"+n,label+" →",n===2&&!practiced(s))}${s?.done?' <span class="done-mark">Пройдено ✓</span>':""}</article>`;
   }).join("");
   return `<div class="day-cards">${cards}</div><div class="plan-bottom"><section><h2>Слова урока</h2><div class="word-strip" lang="en">${ALL_WORDS.map(w=>`<span>${w}</span>`).join("")}</div><div class="plain-links"><a href="#words">Открыть словарь с озвучкой →</a></div></section><section><h2>Повторить to be</h2><p>По желанию можно разобрать, как сказать «Я дома», «Я не дома» и как задать вопрос.</p><div class="plain-links"><a href="#theory">Открыть библиотеку →</a></div></section></div>`;
 }
 function returnLink() {
   const last=read(pupil+".lastDay");
-  return last && !stateFor(last)?.done ? link("day-"+last,"Вернуться к заданию",true) : link("plan","К плану занятий",true);
+  return last && !runFor(last)?.done ? link("day-"+last,"Вернуться к заданию",true) : link("plan","К плану занятий",true);
 }
 function renderWords() {
   drawIntro("Словарь глаголов","Прочитай слово, послушай произношение и повтори вслух.");
@@ -107,21 +134,98 @@ function scores(n,s) {
     return {label:STAGES[stage].title,total:answers.length,correct:answers.filter(Boolean).length};
   });
 }
-function summaryCard(n,s) {
-  const status=s?.done?"Пройдено · "+dateLabel(s.finished):practiced(s)?"В процессе":"Ещё не начат";
-  return `<article><h3>День ${n} · ${DAYS[n].title}</h3><p class="mini-note">${status}</p>${scores(n,s).map(x=>`<p>${x.label} — ${x.total?`${x.correct} из ${x.total} с первой попытки`:"пока нет ответов"}</p>`).join("")}${s?.missed.length?`<p>Для повторения: <b lang="en">${s.missed.join(", ")}</b></p>`:""}</article>`;
+function mistakesFor(n,day,fromFirst=false) {
+  let source=day;
+  let reviews=[];
+  for (const attempt of day.repeats || []) {
+    if (!fromFirst && attempt.kind==="full") { source=attempt; reviews=[]; }
+    else reviews.push(attempt);
+  }
+  const items=[];
+  for (const stage of DAYS[n].steps) {
+    for (const word of ALL_WORDS) {
+      if (source.first[stage]?.[word]!==false) continue;
+      let fixed=false;
+      for (const attempt of reviews) {
+        const result=attempt.first[stage]?.[word];
+        if (result!==undefined) fixed=result;
+      }
+      items.push({stage,word,fixed,given:source.wrong?.[stage]?.[word]});
+    }
+  }
+  return items;
 }
-function difficultList(s) {
-  if (!s.missed.length) return "";
-  return `<h3>Ещё раз вслух</h3><p class="lead">Эти слова встретились повторно. Прослушай их ещё раз.</p><div class="word-index">${s.missed.map(id=>{const w=WORD_BY_ID[id];return `<div><strong lang="en">${w.en}</strong><span class="ipa">${w.ipa}</span><span class="wmean">${w.ru}</span>${audioButtons(w.en,true)}</div>`;}).join("")}</div>`;
+function totalScore(run) {
+  const marks=Object.values(run.first).flatMap(answers=>Object.values(answers));
+  return marks.filter(Boolean).length+" из "+marks.length;
+}
+function attemptTitle(attempt) {
+  return attempt.kind==="errors" ? "Только ошибки" : attempt.kind==="full" ? "Весь день заново" : "Первая попытка";
+}
+function retryButtons(n,day) {
+  if (day.draft) return link("day-"+n,"Продолжить повторение",true);
+  const errors=mistakesFor(n,day);
+  const pending=errors.filter(item=>!item.fixed).length;
+  return `<div class="retry-actions">${errors.length?`<button type="button" class="button secondary" data-repeat="errors" data-day="${n}">${pending?"Пройти только ошибки ("+pending+")":"Повторить прежние ошибки"}</button>`:""}<button type="button" class="button secondary" data-repeat="full" data-day="${n}">Пройти день заново</button></div>`;
+}
+function startRepeat(n,kind) {
+  const day=stateFor(n);
+  if (!day?.done || !["errors","full"].includes(kind)) return;
+  if (!day.draft) {
+    let selection;
+    if (kind==="errors") {
+      const issues=mistakesFor(n,day);
+      if (!issues.length) return;
+      const pending=issues.filter(item=>!item.fixed);
+      selection={};
+      for (const {stage,word} of pending.length?pending:issues) (selection[stage] ||= []).push(word);
+    }
+    day.draft=blankDay(n,kind,selection);
+    save(dayKey(n),day);
+  }
+  if (currentRoute()!=="day-"+n) { location.hash="day-"+n; return; }
+  stopAudio(); heard=""; render();
+  document.querySelector(".hw-task h2")?.focus();
+}
+function summaryCard(n,s,withActions=false) {
+  const status=s?.done?"Пройдено · "+dateLabel(s.finished):practiced(s)?"В процессе":"Ещё не начат";
+  const repeats=s?.repeats || [];
+  const last=repeats.at(-1);
+  const firstIssues=s?.done?mistakesFor(n,s,true):[];
+  const fixed=firstIssues.filter(item=>item.fixed).length;
+  return `<article><h3>День ${n} · ${DAYS[n].title}</h3><p class="mini-note">${status}</p>
+    ${last?"<p><b>Первое прохождение</b></p>":""}${scores(n,s).map(x=>`<p>${x.label} — ${x.total?`${x.correct} из ${x.total} с первой попытки`:"пока нет ответов"}</p>`).join("")}
+    ${last?`<p><b>Последнее повторение</b> · ${attemptTitle(last)} · ${totalScore(last)} с первой попытки.</p>`:""}
+    ${firstIssues.length?`<p>Исправлено ошибок первого прохождения: ${fixed} из ${firstIssues.length}.</p>`:s?.done?"<p>При первом прохождении все ответы были верны.</p>":""}
+    ${withActions?(s?.done?retryButtons(n,s):link("day-"+n,practiced(s)?"Продолжить день "+n:"Начать день "+n,true)):""}</article>`;
+}
+function reviewDetails(n,day) {
+  const issues=mistakesFor(n,day);
+  if (!issues.length) return "";
+  return `<details class="review-details"><summary>Разобрать ошибки · ${issues.length}</summary>${issues.map(({stage,word,fixed,given})=>{
+    const answer=stage==="read"?WORD_BY_ID[word].ru:word;
+    return `<div class="review-item"><b>${word} — ${WORD_BY_ID[word].ru}</b><p class="mini-note">${STAGES[stage].title}${fixed?" · Исправлено ✓":""}</p>${given!==undefined?`<p>${given?"Твой ответ — "+escapeText(given)+".":"Была открыта подсказка."}</p>`:""}<p>Правильный ответ — <b>${answer}</b>.</p>${audioButtons(word,true)}</div>`;
+  }).join("")}</details>`;
+}
+function historyDetails(day) {
+  const runs=[day,...(day.repeats||[])];
+  if (runs.length<2) return "";
+  return `<details class="review-details"><summary>История попыток · ${runs.length}</summary><ol>${runs.map(run=>`<li>${attemptTitle(run)} · ${totalScore(run)} с первой попытки · ${dateLabel(run.finished)}</li>`).join("")}</ol></details>`;
+}
+function dayResult(n,day) {
+  const last=day.repeats?.at(-1);
+  const title=last?.kind==="errors"?"Работа над ошибками завершена":last?"День "+n+" пройден ещё раз":"День "+n+" пройден ✓";
+  return `<section class="hw-task hw-report"><h2 id="dayResultHeading" tabindex="-1">${title}</h2>${delivery(n)}${retryButtons(n,day)}<div class="scorebox day-score">${summaryCard(n,day)}</div>${reviewDetails(n,day)}${historyDetails(day)}<div class="hw-actions">${n===1&&!stateFor(2)?.done?link("day-2","Перейти ко второму дню",true):link("plan","К плану",true)}<a class="text-button" href="#report">Общий отчёт за два дня</a><a class="text-button" href="#words">Повторить слова в словаре</a></div></section>`;
 }
 function renderDay(n) {
-  const s=ensureDay(n), d=DAYS[n];
-  drawIntro("День "+n+" · "+d.title,d.goal,true);
-  if (s.done) return `<section class="hw-task hw-report"><h2>День ${n} пройден ✓</h2><div class="scorebox">${summaryCard(n,s)}</div>${difficultList(s)}<div class="hw-actions"><a class="text-button" href="#words">Повторить слова в словаре</a>${link("report","Открыть результат →")}${n===1&&!stateFor(2)?.done?link("day-2","Перейти ко второму дню",true):link("plan","К плану",true)}</div></section>`;
-  const stage=d.steps[s.phase], w=WORD_BY_ID[s.queue[0]], data=STAGES[stage];
+  const day=ensureDay(n), d=DAYS[n], s=day.draft||day;
+  const subtitle=s.kind==="errors"?"Повтори слова в тех заданиях, где была ошибка.":s.kind==="full"?"Повторное прохождение всех заданий дня.":d.goal;
+  drawIntro("День "+n+" · "+d.title,subtitle,true);
+  if (s.done) return dayResult(n,day);
+  const steps=stagesFor(n,s), stage=steps[s.phase], w=WORD_BY_ID[s.queue[0]], data=STAGES[stage];
   const gate=needsAudio(stage)&&heard!==taskId(n,s);
-  const completed=ALL_WORDS.length-s.queue.length;
+  const roundSize=s.selection?.[stage]?.length || ALL_WORDS.length;
+  const completed=roundSize-s.queue.length;
   const reveal=!!s.feedback;
   let body="";
   if(stage==="study"){
@@ -137,42 +241,45 @@ function renderDay(n) {
       }
       body+=`<button type="button" class="text-button" data-forgot>Не помню · показать ответ</button>`;
     }else{
-      body+=`<div class="hw-feedback${s.feedback.ok?"":" retry"}" role="status"><b>${s.feedback.ok?"Верно!":"Повторим это слово ещё раз."}</b><p><strong lang="en">${w.en}</strong> ${w.ipa} — ${w.ru}.</p>${s.feedback.given&&!s.feedback.ok?`<p>Твой ответ — ${escapeText(s.feedback.given)}.</p>`:""}${s.feedback.ok?"":audioButtons()}</div><div class="hw-actions"><button type="button" class="button" data-next>Дальше →</button></div>`;
+      body+=`<div class="hw-feedback${s.feedback.ok?"":" retry"}" role="status"><b>${s.feedback.ok?"Верно!":"Повторим это слово ещё раз."}</b><p><strong lang="en">${w.en}</strong> ${w.ipa} — ${w.ru}.</p>${s.feedback.given&&!s.feedback.ok?`<p>Твой ответ — ${escapeText(s.feedback.given)}.</p>`:""}${s.feedback.ok?"":audioButtons()}</div><div class="hw-actions"><button type="button" class="button" data-next>${s.feedback.ok&&s.queue.length===1&&s.phase===steps.length-1?"Посмотреть результат":"Дальше →"}</button></div>`;
     }
   }
-  return `<section class="hw-task exercise-content"><div class="study-stage"><strong>Шаг ${s.phase+1} из ${d.steps.length}</strong><span>${stage==="study"?"Карточка "+(completed+1)+" из 7":"Пройдено слов: "+completed+" из 7"}</span></div><h2>${data.title}</h2><p class="lead">${data.instruction}</p>${body}<a class="text-button" href="#plan">← К плану</a></section>`;
+  return `<section class="hw-task exercise-content"><div class="study-stage"><strong>${s.kind==="errors"?"Только ошибки · ":""}Шаг ${s.phase+1} из ${steps.length}</strong><span>${stage==="study"?"Карточка "+(completed+1)+" из "+roundSize:"Пройдено слов: "+completed+" из "+roundSize}</span></div><h2 tabindex="-1">${data.title}</h2><p class="lead">${data.instruction}</p>${body}<a class="text-button" href="#plan">← К плану</a></section>`;
 }
 function evaluateTask(given,isCorrect) {
   const n=dayFromRoute(); if (!n) return;
-  const s=stateFor(n); if (!s||s.done||s.feedback) return;
-  const stage=DAYS[n].steps[s.phase], id=s.queue[0]; 
+  const s=runFor(n); if (!s||s.done||s.feedback) return;
+  const stage=stagesFor(n,s)[s.phase], id=s.queue[0]; 
   if(stage==="study") return;
   const first=s.first[stage] ||= {};
-  if(!Object.hasOwn(first,id)) first[id]=isCorrect;
+  if(!Object.hasOwn(first,id)) {
+    first[id]=isCorrect;
+    if(!isCorrect) { s.wrong ||= {}; (s.wrong[stage] ||= {})[id]=given; }
+  }
   if(!isCorrect&&!s.missed.includes(id)) s.missed.push(id);
   s.attempts++;
   s.feedback={ok:isCorrect,given};
-  save(dayKey(n),s); stopAudio(); render();
+  saveRun(n,s); stopAudio(); render();
   document.querySelector("[data-next]")?.focus({preventScroll:true});
 }
 function advance() {
   const n=dayFromRoute(); if(!n) return;
-  const s=stateFor(n); if(!s||s.done) return;
-  const stage=DAYS[n].steps[s.phase];
+  const s=runFor(n); if(!s||s.done) return;
+  const steps=stagesFor(n,s), stage=steps[s.phase];
   if(stage!=="study"&&!s.feedback) return;
   const id=s.queue.shift();
   if(stage!=="study"&&!s.feedback.ok) s.queue.push(id);
   s.turn++; s.feedback=null; s.typed="";
   if(!s.queue.length){
     s.phase++;
-    if(s.phase===DAYS[n].steps.length){s.done=true;s.finished=new Date().toISOString();}
+    if(s.phase===steps.length){s.done=true;s.finished=new Date().toISOString();}
     else makeRound(s,n);
   }else s.options=optionsFor(s.queue[0]);
-  save(dayKey(n),s); heard=""; stopAudio(); render();
+  saveRun(n,s); heard=""; stopAudio(); render();
   if(!s.done){
-    const selector=needsAudio(DAYS[n].steps[s.phase])?"[data-audio]":typedStage(DAYS[n].steps[s.phase])?"#wordEntry":DAYS[n].steps[s.phase]==="study"?"[data-audio]":"[data-choice]";
+    const selector=needsAudio(steps[s.phase])?"[data-audio]":typedStage(steps[s.phase])?"#wordEntry":steps[s.phase]==="study"?"[data-audio]":"[data-choice]";
     document.querySelector(selector)?.focus({preventScroll:true});
-  }
+  } else el("dayResultHeading")?.focus();
 }
 function normal(s){return s.trim().toLowerCase();}
 function table(headers,rows){
@@ -216,20 +323,42 @@ function renderTheory(route){
   const checksKey=pupil+"."+topic.id;
   return `<section class="library"><div class="topic-index" role="group" aria-label="Темы по to be">${TOPICS.map(t=>`<button type="button" data-topic="${t.id}" aria-pressed="${topic.id===t.id}">${t.title}</button>`).join("")}</div><h2>${topic.title}</h2><p class="lead">${topic.lead}</p><div class="formula-card">${topic.formula}</div><div class="topic-spread"><div class="theory-box">${grammarDetails(topic)}${extraDemo(topic)}</div><div class="theory-box"><h3>Примеры с переводом</h3>${examples}${topic.id==="wh"?'<p class="mini-note">В вопросе <b lang="en">Who is at home?</b> («Кто дома?») слово <b lang="en">who</b> само обозначает того, о ком спрашивают.</p>':""}</div></div><details class="quick" ${quickAnswers.has(checksKey)?"open":""}><summary>Проверить себя · 2 вопроса</summary><div id="quickRows">${fillQuick(topic)}</div></details><div class="hw-actions">${returnLink()}</div></section>`;
 }
-function reportText(){
-  const finished=[1,2].filter(n=>stateFor(n)?.done).length;
-  const lines=[PEOPLE[pupil]+" · Семь глаголов","Пройдено дней: "+finished+" из 2."];
-  for(const n of [1,2]){
+function reportText(dayNumber=0){
+  const lines=[PEOPLE[pupil]+" · Семь глаголов"];
+  if (!dayNumber) lines.push("Пройдено дней: "+[1,2].filter(n=>stateFor(n)?.done).length+" из 2.");
+  for(const n of dayNumber?[dayNumber]:[1,2]){
     const s=stateFor(n);
     lines.push("","День "+n+" · "+DAYS[n].title+" — "+(s?.done?"пройден "+dateLabel(s.finished):practiced(s)?"в процессе":"ещё не начат"));
     for(const x of scores(n,s)) if(x.total) lines.push(x.label+": "+x.correct+" из "+x.total+" с первой попытки.");
-    if(s?.missed.length) lines.push("Слова для повторения: "+s.missed.join(", ")+".");
+    if(s?.missed.length) lines.push("При первом прохождении были ошибки: "+s.missed.join(", ")+".");
+    if(!s?.done) continue;
+    const repeats=s.repeats || [], last=repeats.at(-1);
+    if(last){
+      lines.push("Завершено повторений: "+repeats.length+".");
+      const full=[...repeats].reverse().find(r=>r.kind==="full");
+      if(full) lines.push("Последнее полное прохождение: "+totalScore(full)+" с первой попытки.");
+      if(last.kind==="errors") lines.push("Последняя работа над ошибками: "+totalScore(last)+" с первой попытки.");
+      const firstIssues=mistakesFor(n,s,true);
+      if(firstIssues.length) lines.push("Исправлено ошибок первого прохождения: "+firstIssues.filter(item=>item.fixed).length+" из "+firstIssues.length+".");
+      const remaining=[...new Set(mistakesFor(n,s).filter(item=>!item.fixed).map(item=>item.word))];
+      if(remaining.length) lines.push("Ещё повторить: "+remaining.join(", ")+".");
+    }
   }
   return lines.join("\n");
 }
+function delivery(n=0) {
+  const text=reportText(n);
+  const toTeacher="https://t.me/"+TEACHER_TELEGRAM+"?text="+encodeURIComponent(text);
+  return `<div class="report-delivery">
+    <p class="delivery-caption">${n?"Отчёт за день "+n:"Общий отчёт за два дня"}</p>
+    <div class="delivery-actions"><a class="button" data-telegram href="${escapeText(toTeacher)}" target="_blank" rel="noopener noreferrer">Отправить отчёт в Telegram</a><button type="button" class="text-button" data-copy>Скопировать текст</button></div>
+    <p class="delivery-help">Откроется чат с преподавателем <b>@${TEACHER_TELEGRAM}</b>. Нажми в чате «Отправить».</p>
+    <details class="delivery-preview"><summary>Посмотреть текст отчёта</summary><textarea class="reporttext" id="reportText" aria-label="Текст отчёта" readonly>${escapeText(text)}</textarea><div class="delivery-actions"><button type="button" class="text-button" data-download>Скачать отчёт</button>${typeof navigator.share==="function"?'<button type="button" class="text-button" data-share>Поделиться другим способом</button>':""}</div></details>
+    <p class="report-note" role="status" id="reportNote"></p></div>`;
+}
 function renderReport(){
-  drawIntro("Результат · "+PEOPLE[pupil],"Здесь собраны результаты обязательных заданий по глаголам. Готовый отчёт можно отправить преподавателю.");
-  return `<section class="hw-report"><div class="scorebox">${[1,2].map(n=>summaryCard(n,stateFor(n))).join("")}</div><label for="reportText"><b>Текст отчёта</b></label><textarea class="reporttext" id="reportText" readonly>${escapeText(reportText())}</textarea><div class="hw-actions"><button type="button" class="button" data-copy>Скопировать отчёт</button><button type="button" class="button secondary" data-download>Скачать отчёт</button>${typeof navigator.share==="function"?'<button class="text-button" data-share>Поделиться…</button>':""}</div><p class="report-note" role="status" id="reportNote"></p></section>`;
+  drawIntro("Отчёт · "+PEOPLE[pupil],"Здесь можно отправить результаты преподавателю или выбрать день для повторения.");
+  return `<section class="hw-report">${delivery()}<div class="scorebox">${[1,2].map(n=>summaryCard(n,stateFor(n),true)).join("")}</div></section>`;
 }
 function render(){
   const route=currentRoute();
@@ -248,7 +377,7 @@ function render(){
 }
 async function playRecording(button) {
   const n=dayFromRoute();
-  const s=n?stateFor(n):null;
+  const s=n?runFor(n):null;
   const target=button.dataset.audio==="task"?s?.queue[0]:button.dataset.audio;
   if(!WORD_RECORDINGS[target]) return;
   stopAudio();
@@ -270,12 +399,12 @@ async function playRecording(button) {
 }
 voice.addEventListener("ended",()=>document.querySelectorAll(".is-playing").forEach(x=>x.classList.remove("is-playing")));
 function copyFallback(message) {
-  const box=el("reportText");box.focus();box.select();box.setSelectionRange(0,box.value.length);
-  try{if(document.execCommand("copy")){el("reportNote").textContent="Отчёт скопирован.";return;}}catch{}
+  const box=el("reportText");box.closest("details").open=true;box.focus();box.select();box.setSelectionRange(0,box.value.length);
+  try{if(document.execCommand("copy")){el("reportNote").textContent="Отчёт скопирован. Можно вставить его в чат @sitoshik.";return;}}catch{}
   el("reportNote").textContent=message||"Текст выделен. Выбери «Копировать» в меню или скачай отчёт.";
 }
 async function reportAction(action){
-  const text=reportText();
+  const text=el("reportText").value;
   if(action==="download"){
     const url=URL.createObjectURL(new Blob(["\uFEFF",text],{type:"text/plain;charset=utf-8"}));
     const a=document.createElement("a");a.href=url;a.download="English-"+pupil+"-verbs.txt";a.click();
@@ -285,7 +414,7 @@ async function reportAction(action){
     try{await navigator.share({title:"Семь глаголов · "+PEOPLE[pupil],text});}catch(err){if(err.name!=="AbortError"&&el("reportNote"))copyFallback();}
     return;
   }
-  try{await navigator.clipboard.writeText(text);if(el("reportNote"))el("reportNote").textContent="Отчёт скопирован.";}
+  try{await navigator.clipboard.writeText(text);if(el("reportNote"))el("reportNote").textContent="Отчёт скопирован. Можно вставить его в чат @sitoshik.";}
   catch{if(el("reportNote"))copyFallback();}
 }
 document.addEventListener("click",event=>{
@@ -295,11 +424,12 @@ document.addEventListener("click",event=>{
     if(ds.pupil===pupil)return;
     stopAudio();heard="";pupil=ds.pupil;save("pupil",pupil);render();return;
   }
+  if(ds.repeat){startRepeat(Number(ds.day),ds.repeat);return;}
   if("audio" in ds){void playRecording(b);return;}
   if("next" in ds){advance();return;}
   if("forgot" in ds){evaluateTask("",false);return;}
   if("choice" in ds){
-    const n=dayFromRoute(),s=stateFor(n),option=s.options[Number(ds.choice)],stage=DAYS[n].steps[s.phase];
+    const n=dayFromRoute(),s=runFor(n),option=s.options[Number(ds.choice)],stage=stagesFor(n,s)[s.phase];
     evaluateTask(stage==="read"?WORD_BY_ID[option].ru:option,option===s.queue[0]);return;
   }
   if(ds.topic){location.hash="theory-"+ds.topic;return;}
@@ -320,13 +450,13 @@ document.addEventListener("click",event=>{
 });
 document.addEventListener("input",event=>{
   if(event.target.id!=="wordEntry")return;
-  const n=dayFromRoute(),s=stateFor(n); if(!s||s.done||s.feedback)return;
-  s.typed=event.target.value;save(dayKey(n),s);
+  const n=dayFromRoute(),s=runFor(n); if(!s||s.done||s.feedback)return;
+  s.typed=event.target.value;saveRun(n,s);
 });
 document.addEventListener("submit",event=>{
   if(event.target.id!=="answerForm")return;
   event.preventDefault();
-  const n=dayFromRoute(),s=stateFor(n),stage=DAYS[n].steps[s.phase];
+  const n=dayFromRoute(),s=runFor(n),stage=stagesFor(n,s)[s.phase];
   if(needsAudio(stage)&&heard!==taskId(n,s))return;
   const value=el("wordEntry").value.trim();if(!value)return;
   evaluateTask(value,normal(value)===s.queue[0]);
