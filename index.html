@@ -3,548 +3,457 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071827">
-  <meta name="description" content="Ситорамо Мирзомамадова — юрист. Консультации, договоры, обращения и документы для суда.">
+  <meta name="theme-color" content="#10293d">
+  <meta name="description" content="Юрист Ситорамо Мирзомамадова в Екатеринбурге. Консультации, договоры, претензии и документы для суда. Кабинет в ТЦ «Таганский ряд», ул. Техническая, 19.">
   <link rel="canonical" href="https://mirzomamadova.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <title>Ситорамо Мирзомамадова — юрист</title>
+  <title>Ситорамо Мирзомамадова — юрист в Екатеринбурге</title>
   <style>
     :root {
-      --navy: #071827;
-      --ivory: #f5f0e7;
-      --cream: #fbf8f2;
-      --sand: #e9e0d3;
-      --gold: #c7a668;
-      --gold-dark: #72531f;
-      --text: #132330;
-      --muted: #53616c;
-      --white: #fffdf8;
-      --line: rgba(7, 24, 39, .2);
-      --shell: min(1260px, calc(100% - 56px));
-      --serif: "Bodoni MT", Didot, "Iowan Old Style", Georgia, "Times New Roman", serif;
-      --sans: Inter, "Segoe UI", Arial, sans-serif;
+      color-scheme: light;
+      --navy: #10293d;
+      --navy-deep: #0b2030;
+      --ink: #132c3e;
+      --muted: #485c66;
+      --paper: #faf8f3;
+      --white: #fffefa;
+      --mist: #eaf0ef;
+      --gold: #ebcc91;
+      --line: #ccd5d3;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --gutter: clamp(1rem, 4.4vw, 4.5rem);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      overflow-x: hidden;
-      background: var(--cream);
-      color: var(--text);
-      font-family: var(--sans);
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-    }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
+    h1, h2, h3, p, figure, ol, dl, dd { margin: 0; }
     img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    section { scroll-margin-top: 24px; }
-    .shell { width: var(--shell); margin-inline: auto; }
+    :where(a, summary):focus-visible { outline: 3px solid #1982a1; outline-offset: 4px; }
+    .hero :focus-visible, .contacts :focus-visible { outline-color: var(--gold); }
+    .shell { width: min(76rem, calc(100% - var(--gutter) - var(--gutter))); margin-inline: auto; }
+    [id] { scroll-margin-top: 6.25rem; }
     .skip-link {
       position: fixed;
-      z-index: 50;
-      top: 12px;
-      left: 12px;
-      padding: 11px 15px;
-      transform: translateY(-160%);
+      z-index: 5;
+      top: .5rem;
+      left: .5rem;
+      padding: .6rem 1rem;
+      transform: translateY(-200%);
       background: var(--white);
-      color: var(--navy);
-      font-size: 14px;
-      transition: transform .2s ease;
+      color: var(--ink);
     }
-    .skip-link:focus { transform: translateY(0); }
+    .skip-link:focus { transform: none; }
 
-    .hero {
-      position: relative;
-      min-height: max(860px, 100svh);
-      overflow: hidden;
-      background: radial-gradient(circle at 22% 18%, rgba(48, 84, 111, .25), transparent 31%), var(--navy);
-      color: var(--white);
+    .masthead {
+      position: sticky;
+      z-index: 4;
+      top: 0;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
     }
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: 6;
-      inset: 0 0 auto;
-      height: 3px;
-      background: var(--gold);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      left: clamp(-420px, -24vw, -250px);
-      bottom: clamp(-420px, -24vw, -250px);
-      width: clamp(520px, 48vw, 760px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(255, 255, 255, .035);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-    .header {
-      position: relative;
-      z-index: 10;
+    .masthead-inner, .wordmark, .main-nav, .hero-actions, .inquiry-actions, .contact-actions {
       display: flex;
+      align-items: center;
+    }
+    .masthead-inner { min-height: 4.75rem; justify-content: space-between; gap: 1.5rem; }
+    .wordmark { gap: .8rem; }
+    .monogram {
+      color: var(--navy);
+      padding-right: .88rem;
+      border-right: 1px solid #b49b6c;
+      font: 2.1rem/.98 var(--serif);
+      letter-spacing: -.12em;
+    }
+    .brand-name { font-size: .9rem; font-weight: 650; line-height: 1.25; }
+    .main-nav { gap: clamp(1rem, 2.5vw, 2.4rem); font-size: .92rem; }
+    .main-nav a, .header-phone { display: inline-flex; min-height: 44px; align-items: center; }
+    .main-nav a:hover, .wordmark:hover .brand-name, .footer a:hover { text-decoration: underline; text-underline-offset: .27em; }
+    .header-phone {
+      justify-content: center;
+      padding: .55rem 1.05rem;
+      border: 1px solid var(--navy);
+      border-radius: 2px;
+      font-size: .92rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .header-phone:hover { background: var(--navy); color: var(--white); }
+    .phone-short { display: none; }
+
+    .hero { background: var(--navy); color: var(--white); }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .86fr);
+      align-items: center;
+      gap: clamp(2.25rem, 5.7vw, 6rem);
+      padding-block: clamp(3rem, 5.5vw, 5.1rem) clamp(2.75rem, 4.5vw, 4.2rem);
+    }
+    .hero-location { display: flex; align-items: center; gap: .8rem; color: var(--gold); font-size: .94rem; font-weight: 550; }
+    .hero-location::before { content: ""; width: 2.6rem; height: 1px; background: currentColor; }
+    h1, h2, .service-name, .inquiry h3, .office-card h3 { font-family: var(--serif); font-weight: 400; }
+    h1 {
+      margin-top: 1.3rem;
+      font-size: clamp(3.65rem, 6.5vw, 6.15rem);
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    h1 span, h1 em { display: block; }
+    h1 em { color: var(--gold); font-weight: 400; }
+    .hero-lead { max-width: 35rem; margin-top: 1.5rem; color: #f0f1ef; font-size: clamp(1.03rem, 1.35vw, 1.2rem); line-height: 1.5; }
+    .hero-actions, .inquiry-actions, .contact-actions { flex-wrap: wrap; gap: .75rem 1rem; }
+    .hero-actions { margin-top: 1.75rem; }
+    .action {
+      display: inline-flex;
+      min-height: 3rem;
+      align-items: center;
+      justify-content: center;
+      padding: .7rem 1.2rem;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      font-size: .96rem;
+      font-weight: 650;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .action-gold { background: var(--gold); color: var(--navy-deep); }
+    .action-gold:hover { background: #f7deb1; }
+    .action-ink { background: var(--navy); color: var(--white); }
+    .action-ink:hover { background: #22495c; }
+    .action-line { border-color: #8c9b9e; }
+    .action-line:hover { background: #dce6e3; border-color: var(--ink); }
+    .contacts .action-line { border-color: #8ea0a9; }
+    .contacts .action-line:hover { background: #284659; border-color: #d6deda; }
+    .text-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      text-decoration: underline;
+      text-underline-offset: .28em;
+      text-decoration-thickness: 1px;
+      font-weight: 550;
+    }
+    .text-link:hover { text-decoration-thickness: 2px; }
+    .hero-note { margin-top: .8rem; color: #c5d3d6; font-size: .9rem; }
+    .portrait { width: min(100%, 26.25rem); justify-self: center; }
+    .portrait-frame { position: relative; isolation: isolate; }
+    .portrait-frame::before {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      inset: -.62rem -.62rem .62rem .62rem;
+      border: 1px solid #ba9f6d;
+      border-radius: 50% 50% 0 0 / 43% 43% 0 0;
+    }
+    .portrait-frame picture { display: block; overflow: hidden; border-radius: 50% 50% 0 0 / 43% 43% 0 0; background: #b1b2ab; }
+    .portrait-frame img { width: 100%; aspect-ratio: .9; height: auto; object-fit: cover; object-position: 50% 28%; }
+    .portrait figcaption { display: flex; align-items: center; gap: .8rem; margin-top: .8rem; color: #e8e8df; font: italic 1.12rem/1.3 var(--serif); }
+    .portrait figcaption::before { content: ""; width: 1.8rem; height: 1px; background: var(--gold); }
+
+    .office-strip { background: #e6eceb; border-bottom: 1px solid #d0dbd8; }
+    .strip-inner { display: flex; align-items: center; gap: 1rem 1.5rem; padding-block: .75rem; }
+    .strip-inner strong { font-weight: 650; }
+    .strip-detail { flex: 1; padding-left: 1.5rem; border-left: 1px solid #a6b4b4; color: #3b535e; }
+    .strip-inner .text-link { font-size: .94rem; }
+    h2 { font-size: clamp(2.6rem, 4.7vw, 4.4rem); letter-spacing: -.047em; line-height: 1.04; }
+    .services { padding-block: clamp(3.6rem, 7vw, 6.75rem); }
+    .services-layout { display: grid; grid-template-columns: minmax(13rem, .72fr) minmax(0, 1.55fr); gap: clamp(2.25rem, 6.5vw, 7rem); }
+    .services-heading p { max-width: 16rem; margin-top: 1.2rem; color: var(--muted); }
+    .service-list { border-top: 1px solid #809197; }
+    .service { border-bottom: 1px solid var(--line); }
+    .service summary {
+      display: flex;
+      min-height: 4.5rem;
       align-items: center;
       justify-content: space-between;
-      gap: 30px;
-      padding-top: 28px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      color: rgba(255, 253, 248, .9);
-      font-size: 11px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .brand::before { content: ""; width: 1px; height: 42px; flex: 0 0 1px; background: var(--gold); }
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      color: rgba(255, 253, 248, .76);
-      font-size: 13px;
-    }
-    .nav-link { position: relative; padding: 10px 0; }
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 3px;
-      left: 0;
-      height: 1px;
-      transform: scaleX(0);
-      transform-origin: right;
-      background: var(--gold);
-      transition: transform .24s ease;
-    }
-    .nav-link:hover::after,
-    .nav-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-    .header-cta {
-      padding: 12px 17px;
-      border: 1px solid rgba(199, 166, 104, .8);
-      color: var(--white);
-      transition: background-color .2s ease, color .2s ease;
-    }
-    .header-cta:hover,
-    .header-cta:focus-visible { background: var(--gold); color: var(--navy); }
-    .hero-portrait {
-      position: absolute;
-      z-index: 1;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(43vw, 720px);
-      margin: 0;
-      overflow: hidden;
-      border-left: 1px solid rgba(199, 166, 104, .52);
-      background: #d2cfca;
-    }
-    .hero-portrait::before {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7, 24, 39, .25), transparent 17%), linear-gradient(90deg, rgba(7, 24, 39, .28), transparent 24%), linear-gradient(0deg, rgba(7, 24, 39, .12), transparent 36%);
-      pointer-events: none;
-    }
-    .hero-portrait picture { display: block; width: 100%; height: 100%; }
-    .hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
-    .hero-content {
-      position: relative;
-      z-index: 4;
-      display: flex;
-      min-height: calc(max(860px, 100svh) - 74px);
-      align-items: center;
-      padding: 78px 0 88px;
-    }
-    .hero-copy { width: min(56%, 720px); }
-    .eyebrow,
-    .section-label {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin: 0;
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .2em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-    .eyebrow::before,
-    .section-label::before { content: ""; width: 46px; height: 1px; flex: 0 0 46px; background: currentColor; }
-    h1, h2, h3, p { overflow-wrap: break-word; }
-    h1 {
-      margin: 34px 0 0;
-      font-family: var(--serif);
-      font-size: clamp(58px, 6.25vw, 98px);
-      font-weight: 400;
-      letter-spacing: -.055em;
-      line-height: .9;
-    }
-    .first-name { display: block; }
-    .last-name { display: block; }
-    .hero-scope {
-      display: flex;
-      max-width: 640px;
-      flex-wrap: wrap;
-      gap: 12px 26px;
-      margin: 45px 0 0;
-      padding-top: 25px;
-      border-top: 1px solid rgba(199, 166, 104, .52);
+      gap: 1rem;
+      padding: 1.1rem 0;
+      cursor: pointer;
       list-style: none;
     }
-    .hero-scope li {
-      position: relative;
-      padding-left: 17px;
-      color: rgba(255, 253, 248, .8);
-      font-size: 17px;
-      line-height: 1.45;
-    }
-    .hero-scope li::before { content: ""; position: absolute; top: .61em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 23px; margin: 22px 0 0; color: rgba(255, 253, 248, .62); font-size: 13px; }
-    .hero-meta span { position: relative; padding-left: 14px; }
-    .hero-meta span::before { content: ""; position: absolute; top: .58em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
-    .hero-actions { display: flex; align-items: center; gap: 26px; margin-top: 36px; }
-    .button {
-      display: inline-flex;
-      min-height: 56px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 38px;
-      min-width: 236px;
-      padding: 16px 20px;
-      border: 1px solid var(--gold);
-      background: var(--gold);
-      color: var(--navy);
-      font-size: 14px;
-      font-weight: 700;
-      transition: background-color .2s ease, color .2s ease;
-    }
-    .button:hover,
-    .button:focus-visible { background: transparent; color: var(--white); }
-    .text-link { padding: 12px 0 10px; border-bottom: 1px solid rgba(255, 253, 248, .35); color: rgba(255, 253, 248, .82); font-size: 14px; }
-    .text-link:hover { border-color: var(--gold); }
-    .hero-copy > * { animation: rise-in .72s both; }
-    .hero-copy > :nth-child(2) { animation-delay: .07s; }
-    .hero-copy > :nth-child(3) { animation-delay: .14s; }
-    .hero-copy > :nth-child(4) { animation-delay: .19s; }
-    .hero-copy > :nth-child(5) { animation-delay: .24s; }
-    @keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-
-    .section-label.on-light { color: var(--gold-dark); }
-    h2 { margin: 0; font-family: var(--serif); font-size: clamp(44px, 5vw, 76px); font-weight: 400; letter-spacing: -.045em; line-height: .98; }
-
-    .services { padding: 132px 0 142px; background: var(--ivory); }
-    .section-head { display: grid; grid-template-columns: minmax(250px, .7fr) minmax(480px, 1.3fr); gap: 88px; align-items: start; margin-bottom: 72px; }
-    .service-list { border-top: 1px solid var(--line); }
-    .service {
-      position: relative;
+    .service summary::-webkit-details-marker { display: none; }
+    .service-name { font-size: clamp(1.38rem, 2.02vw, 1.96rem); letter-spacing: -.025em; line-height: 1.16; }
+    .toggle {
       display: grid;
-      grid-template-columns: 80px minmax(300px, .9fr) minmax(360px, 1.1fr);
-      gap: 28px;
-      align-items: center;
-      min-height: 148px;
-      padding: 32px 24px 32px 0;
-      border-bottom: 1px solid var(--line);
-      transition: background-color .24s ease, padding-left .24s ease;
-    }
-    .service:hover { padding-left: 12px; background: rgba(199, 166, 104, .09); }
-    .service-num { color: var(--gold-dark); font-family: var(--serif); font-size: 17px; }
-    .service h3 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-weight: 400; letter-spacing: -.025em; line-height: 1.05; }
-    .service p { max-width: 570px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.72; }
-    .services-note { max-width: 640px; margin: 32px 0 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; }
-
-    .profile { padding: 148px 0; background: var(--cream); }
-    .profile-grid { display: grid; grid-template-columns: minmax(280px, .72fr) minmax(500px, 1.28fr); gap: 96px; align-items: start; }
-    .profile-aside { padding-top: 28px; border-top: 1px solid var(--line); }
-    .profile-facts { margin: 0; }
-    .profile-fact { padding: 21px 0; border-bottom: 1px solid var(--line); }
-    .profile-fact dt { margin-bottom: 7px; color: var(--gold-dark); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-    .profile-fact dd { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .profile-main h2 { margin-top: 31px; }
-    .profile-text { display: grid; gap: 22px; max-width: 760px; margin-top: 42px; }
-    .profile-text p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.78; }
-    .profile-text .profile-lead { color: var(--text); font-family: var(--serif); font-size: clamp(24px, 2.3vw, 32px); line-height: 1.35; }
-
-    .process { padding: 112px 0 124px; background: var(--sand); }
-    .process-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 62px; }
-    .process-head h2 { max-width: 710px; margin-top: 31px; }
-    .process-note { max-width: 380px; margin: 0 0 7px; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); list-style: none; }
-    .step { min-height: 270px; padding: 31px 34px 34px; border-left: 1px solid var(--line); }
-    .step:last-child { border-right: 1px solid var(--line); }
-    .step-num { display: block; margin-bottom: 68px; color: var(--gold-dark); font-family: var(--serif); font-size: 17px; }
-    .step h3 { margin: 0 0 13px; font-family: var(--serif); font-size: 27px; font-weight: 400; line-height: 1.1; }
-    .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-
-    .contacts {
-      position: relative;
-      overflow: hidden;
-      padding: 116px 0 124px;
-      background: var(--navy);
-      color: var(--white);
-    }
-    .contacts::after {
-      content: "";
-      position: absolute;
-      right: -190px;
-      bottom: -250px;
-      width: 520px;
-      aspect-ratio: 1;
-      border: 1px solid rgba(199, 166, 104, .1);
+      flex: 0 0 1.9rem;
+      width: 1.9rem;
+      height: 1.9rem;
+      place-items: center;
+      border: 1px solid #91a1a3;
       border-radius: 50%;
-      pointer-events: none;
     }
-    .contact-grid {
-      position: relative;
-      z-index: 1;
+    .toggle::before, .toggle::after { content: ""; grid-area: 1 / 1; width: .7rem; height: 1.5px; background: currentColor; }
+    .toggle::after { transform: rotate(90deg); }
+    .service[open] .toggle { background: var(--navy); border-color: var(--navy); color: white; }
+    .service[open] .toggle::after { display: none; }
+    .service summary:hover .service-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    .service p { max-width: 63ch; padding: 0 2.75rem 1.4rem 0; color: var(--muted); }
+    .inquiry {
       display: grid;
-      grid-template-columns: minmax(300px, .82fr) minmax(440px, 1.18fr);
-      gap: 88px;
-      align-items: end;
-    }
-    .contact-copy h2 { margin-top: 31px; }
-    .contact-copy p:last-child {
-      max-width: 470px;
-      margin: 30px 0 0;
-      color: rgba(255, 253, 248, .66);
-      font-size: 16px;
-      line-height: 1.7;
-    }
-    .contact-card {
-      padding: 30px 0 5px;
-      border-top: 1px solid rgba(199, 166, 104, .55);
-    }
-    .contact-caption {
-      margin: 0 0 13px;
-      color: rgba(255, 253, 248, .5);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-    }
-    .contact-phone {
-      display: inline-block;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(38px, 4.35vw, 62px);
-      font-weight: 400;
-      letter-spacing: -.035em;
-      line-height: 1.05;
-    }
-    .contact-actions { display: flex; gap: 12px; margin-top: 32px; }
-    .contact-action {
-      display: inline-flex;
-      min-height: 56px;
-      flex: 1;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
       align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      padding: 15px 19px;
-      border: 1px solid rgba(199, 166, 104, .72);
-      color: var(--white);
-      font-size: 14px;
-      font-weight: 700;
-      transition: background-color .2s ease, color .2s ease;
+      gap: 1.6rem 2.2rem;
+      margin-top: clamp(2.1rem, 4vw, 3.4rem);
+      padding: clamp(1.4rem, 3.4vw, 2.85rem);
+      border-left: 3px solid #ad8b4b;
+      background: var(--mist);
     }
-    .contact-action:first-child { background: var(--gold); color: var(--navy); }
-    .contact-action:hover,
-    .contact-action:focus-visible { background: var(--white); color: var(--navy); }
-
-    footer { padding: 29px 0; background: #04111d; color: rgba(255, 253, 248, .58); font-size: 12px; }
-    .footer { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-    .footer p { margin: 0; }
-    .footer a { padding: 8px 0; }
-
-    @media (max-width: 1050px) {
-      :root { --shell: min(920px, calc(100% - 48px)); }
-      .hero { min-height: 0; padding-bottom: 0; }
-      .hero-portrait { position: relative; top: auto; right: auto; bottom: auto; width: var(--shell); height: clamp(420px, 62vw, 620px); margin: 0 auto; border: 1px solid rgba(199, 166, 104, .52); }
-      .hero-portrait::before { background: linear-gradient(0deg, rgba(7, 24, 39, .42), transparent 35%); }
-      .hero-portrait img { object-position: center 32%; }
-      .hero-content { min-height: 0; align-items: start; padding: 65px 0 80px; }
-      .hero-copy { width: min(100%, 760px); }
-      h1 { font-size: clamp(62px, 9.5vw, 92px); }
-      .section-head,
-      .profile-grid { grid-template-columns: 1fr; gap: 52px; }
-      .section-head { gap: 38px; }
-      .section-head { margin-bottom: 54px; }
-      .service { grid-template-columns: 64px minmax(250px, .8fr) minmax(300px, 1.2fr); }
-      .profile { padding-block: 120px; }
-      .profile-grid { grid-template-columns: minmax(250px, .65fr) minmax(430px, 1.35fr); gap: 68px; }
+    .inquiry h3, .office-card h3 { font-size: clamp(1.65rem, 2.7vw, 2.45rem); letter-spacing: -.035em; line-height: 1.13; }
+    .inquiry p { max-width: 47ch; margin-top: .65rem; color: var(--muted); }
+    .inquiry-actions { justify-content: flex-end; gap: .65rem; }
+    .inquiry-actions .text-link { margin-inline: .3rem; font-size: .94rem; }
+    .work-band { background: #f0ede5; border-block: 1px solid #deddd3; }
+    .work-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: clamp(2.5rem, 7vw, 7rem);
+      padding-block: clamp(3.3rem, 6vw, 5.8rem);
     }
+    .work-layout h2 { font-size: clamp(2.35rem, 3.7vw, 3.5rem); }
+    .profile-name { margin-top: 1.55rem; font: 400 clamp(1.4rem, 2.2vw, 1.85rem)/1.22 var(--serif); }
+    .profile-text { max-width: 48ch; margin-top: .8rem; color: var(--muted); }
+    .education { max-width: 41ch; margin-top: 1.45rem; padding-left: 1rem; border-left: 2px solid #a28754; }
+    .education dt { margin-bottom: .15rem; color: #475a60; font-size: .875rem; font-weight: 650; }
+    .education dd { line-height: 1.45; }
+    .process { padding-left: clamp(1.5rem, 3.8vw, 3.35rem); border-left: 1px solid #bfc7c4; }
+    .steps { margin-top: 1.35rem; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .75rem; padding: .95rem 0; border-top: 1px solid #c3cbc7; counter-increment: step; }
+    .steps li::before { content: counter(step); padding-top: .08em; color: #765a28; font: italic 1.35rem/1.2 var(--serif); }
+    .steps h3 { font-size: 1.03rem; font-weight: 650; }
+    .steps p { margin-top: .2rem; color: var(--muted); }
 
-    @media (max-width: 780px) {
-      :root { --shell: calc(100% - 36px); }
-      .nav-link:not(.header-cta) { display: none; }
-      .services,
-      .profile { padding-block: 92px; }
-      .service { grid-template-columns: 45px 1fr; gap: 13px 17px; min-height: 0; padding: 28px 0; }
-      .service:hover { padding-left: 0; background: transparent; }
-      .service p { grid-column: 2; }
-      .profile-grid { grid-template-columns: 1fr; }
-      .profile-aside { order: 2; }
-      .profile-main { order: 1; }
-      .process { padding-block: 90px; }
-      .process-head { display: grid; gap: 28px; }
-      .process-note { max-width: 580px; margin: 0; }
-      .steps { grid-template-columns: 1fr; }
-      .step { min-height: 0; padding: 27px 22px 30px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-      .step:last-child { border-bottom: 0; }
-      .step-num { margin-bottom: 34px; }
-      .contacts { padding-block: 90px; }
-      .contact-grid { grid-template-columns: 1fr; gap: 52px; }
-      .contact-copy p:last-child { max-width: 580px; }
+    .contacts { padding-block: clamp(3.6rem, 6vw, 5.65rem); background: var(--navy-deep); color: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: center; gap: clamp(2.25rem, 7vw, 7rem); }
+    .contact-intro { max-width: 41ch; margin-top: 1.1rem; color: #d1dddd; }
+    .contact-phone { display: inline-block; margin-top: 1.2rem; font: 400 clamp(1.95rem, 3.5vw, 3.25rem)/1.2 var(--serif); letter-spacing: -.035em; }
+    .contact-phone:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+    .contact-actions { margin-top: 1.2rem; }
+    .office-card { padding: clamp(1.6rem, 3.5vw, 2.9rem); background: #19364a; border-top: 2px solid #ccaf77; }
+    .office-card > p { margin-bottom: .75rem; color: var(--gold); font-weight: 550; }
+    .office-card address { margin: .85rem 0 .6rem; color: #eef1ed; font-style: normal; line-height: 1.65; }
+    .office-card .text-link { color: var(--gold); }
+    .footer { background: var(--navy-deep); color: #cbd8d9; }
+    .footer .shell { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .95rem; border-top: 1px solid #425663; font-size: .86rem; }
+    .footer a { display: inline-flex; min-height: 44px; align-items: center; }
+    .footer a:focus-visible { outline-color: var(--gold); }
+
+    @media (max-width: 58rem) {
+      .main-nav { gap: 1.2rem; }
+      .main-nav .nav-process { display: none; }
+      .inquiry { grid-template-columns: 1fr; gap: 1.15rem; }
+      .inquiry-actions { justify-content: flex-start; }
+      .work-layout { gap: 2.1rem; }
     }
-
-    @media (max-width: 620px) {
-      :root { --shell: calc(100% - 32px); }
-      .header { padding-top: 22px; }
-      .brand { max-width: 190px; font-size: 9px; line-height: 1.55; }
-      .brand::before { height: 38px; }
-      .header-cta { padding: 11px 14px; font-size: 12px; }
-      .hero-portrait { width: var(--shell); }
-      .hero-content { padding: 46px 0 58px; }
-      h1 { margin-top: 27px; font-size: clamp(37px, 11.4vw, 64px); line-height: .94; }
-      .hero-scope { margin-top: 33px; padding-top: 21px; gap: 10px 18px; }
-      .hero-scope li { font-size: 16px; }
-      .hero-actions { align-items: stretch; flex-direction: column; gap: 10px; }
-      .button { width: 100%; min-width: 0; }
-      .text-link { align-self: flex-start; }
-      .services,
-      .profile { padding-block: 76px; }
-      h2 { font-size: clamp(39px, 12vw, 58px); }
-      .section-head { margin-bottom: 43px; }
-      .service h3 { font-size: 27px; }
-      .profile-text { margin-top: 34px; }
-      .profile-text .profile-lead { font-size: 25px; }
-      .process { padding-block: 76px; }
-      .process-head { margin-bottom: 44px; }
-      .contacts { padding-block: 76px; }
-      .contact-grid { gap: 44px; }
-      .contact-actions { flex-direction: column; }
-      .contact-phone { font-size: clamp(34px, 10.6vw, 48px); }
-      .footer { align-items: flex-start; flex-direction: column; gap: 13px; }
+    @media (max-width: 46rem) {
+      .masthead-inner { min-height: 4.1rem; gap: .85rem; }
+      .main-nav { margin-left: auto; }
+      .main-nav .nav-profile, .main-nav .nav-contacts { display: none; }
+      .phone-long { display: none; }
+      .phone-short { display: inline; }
+      .header-phone { padding: .5rem .8rem; }
+      .hero-grid { gap: 1.8rem; }
+      .services-layout { grid-template-columns: 1fr; gap: 1.35rem; }
+      .services-heading p { max-width: none; margin-top: .6rem; }
+      .work-layout, .contact-grid { grid-template-columns: 1fr; gap: 2.3rem; }
+      .process { padding: 2rem 0 0; border: 0; border-top: 1px solid #bac5c2; }
+      .strip-inner { flex-wrap: wrap; gap: .15rem 1rem; padding-block: .8rem; }
+      .strip-inner strong { flex-basis: 100%; }
+      .strip-detail { padding: 0; border: 0; }
     }
-
+    @media (max-width: 39rem) {
+      [id] { scroll-margin-top: 5rem; }
+      .masthead-inner { gap: .55rem; }
+      .wordmark { gap: .5rem; }
+      .header-phone { padding-inline: .62rem; font-size: .85rem; }
+      .monogram { padding-right: .65rem; font-size: 1.85rem; }
+      .brand-name { font-size: .8rem; }
+      .main-nav { font-size: .86rem; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 32%);
+        grid-template-areas: "city city" "title portrait" "lead lead" "actions actions" "note note";
+        align-items: center;
+        gap: 0 .8rem;
+        padding-block: 2.15rem 2.1rem;
+      }
+      .hero-copy { display: contents; }
+      .hero-location { grid-area: city; margin-bottom: 1.25rem; }
+      h1 { grid-area: title; margin: 0; font-size: clamp(2.1rem, 8.8vw, 3.6rem); line-height: 1.02; }
+      .hero-lead { grid-area: lead; margin-top: 1.15rem; }
+      .hero-actions { grid-area: actions; gap: .5rem 1rem; margin-top: 1.25rem; }
+      .hero-note { grid-area: note; margin-top: .65rem; }
+      .portrait { grid-area: portrait; }
+      .portrait-frame::before { inset: -.26rem -.26rem .26rem .26rem; }
+      .portrait-frame picture { aspect-ratio: .82; }
+      .portrait-frame img { height: 100%; object-position: 50% 24%; transform: scale(1.65); transform-origin: 50% 25%; }
+      .strip-inner { align-items: flex-start; flex-direction: column; }
+      .strip-inner strong, .strip-detail { flex: none; }
+      .strip-detail { font-size: .92rem; }
+      .strip-detail span { display: inline-block; }
+      .portrait figcaption { display: none; }
+      .service p { padding-right: 1.1rem; }
+      .inquiry-actions .text-link { flex-basis: 100%; margin: 0; }
+      .office-card { padding: 1.4rem; }
+    }
+    @media (max-width: 23rem) {
+      .monogram { display: none; }
+      .masthead-inner { gap: .45rem; }
+      .brand-name { font-size: .76rem; }
+      .header-phone { padding-inline: .55rem; }
+      .inquiry-actions .action { flex: 1 1 auto; padding-inline: .65rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#content">Перейти к содержанию</a>
+  <header class="masthead">
+    <div class="masthead-inner shell">
+      <a class="wordmark" href="#top" aria-label="Ситорамо Мирзомамадова — на главную">
+        <span class="monogram" aria-hidden="true">СМ</span>
+        <span class="brand-name">Ситорамо<br>Мирзомамадова</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#services">Услуги</a>
+        <a class="nav-profile" href="#profile">Обо мне</a>
+        <a class="nav-process" href="#process">Порядок работы</a>
+        <a class="nav-contacts" href="#contacts">Контакты</a>
+      </nav>
+      <a class="header-phone" href="tel:+79014381255" aria-label="Позвонить по номеру +7 (901) 438-12-55">
+        <span class="phone-long">+7 (901) 438-12-55</span><span class="phone-short">Позвонить</span>
+      </a>
+    </div>
+  </header>
+
   <main id="content">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <header class="header shell">
-        <a class="brand" href="#top" aria-label="На главную">
-          <span>Ситорамо Мирзомамадова · Юрист</span>
-        </a>
-        <nav class="nav" aria-label="Основная навигация">
-          <a class="nav-link" href="#profile">Обо мне</a>
-          <a class="nav-link" href="#process">Порядок работы</a>
-          <a class="nav-link header-cta" href="#contacts">Связаться</a>
-        </nav>
-      </header>
-
-      <div class="hero-content shell">
+      <div class="hero-grid shell">
         <div class="hero-copy">
-          <p class="eyebrow">Юрист · Екатеринбург</p>
-          <h1 id="hero-title"><span class="first-name">Ситорамо</span><span class="last-name">Мирзомамадова</span></h1>
-          <ul class="hero-scope" aria-label="Основные форматы помощи">
-            <li>Консультации</li>
-            <li>Договоры</li>
-            <li>Обращения</li>
-            <li>Документы для суда</li>
-          </ul>
-          <p class="hero-meta"><span>Частным лицам и предпринимателям</span></p>
+          <p class="hero-location">Екатеринбург</p>
+          <h1 id="hero-title"><span>Юрист для</span> <span>частных лиц</span> <em>и бизнеса</em></h1>
+          <p class="hero-lead">Помогу проверить договор, уладить спор или подготовить документы для суда.</p>
           <div class="hero-actions">
-            <a class="button" href="#services"><span>Посмотреть услуги</span><span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#process">Как проходит работа</a>
+            <a class="action action-gold" href="https://wa.me/79014381255" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+            <a class="text-link" href="#services">Посмотреть услуги</a>
           </div>
+          <p class="hero-note">Стоимость и срок согласуем до начала работы.</p>
         </div>
+        <figure class="portrait">
+          <div class="portrait-frame">
+            <picture>
+              <source type="image/webp" srcset="portrait-sitoramo-720.webp 720w, portrait-sitoramo-1106.webp 1106w" sizes="(max-width: 624px) 29vw, (max-width: 1150px) 35vw, 420px">
+              <img src="portrait-sitoramo.png" width="1106" height="1422" alt="Портрет юриста Ситорамо Мирзомамадовой" fetchpriority="high">
+            </picture>
+          </div>
+          <figcaption>Ситорамо Мирзомамадова</figcaption>
+        </figure>
       </div>
-
-      <figure class="hero-portrait">
-        <picture>
-          <source type="image/webp" srcset="portrait-sitoramo-720.webp 720w, portrait-sitoramo-1106.webp 1106w" sizes="(max-width: 620px) calc(100vw - 32px), (max-width: 780px) calc(100vw - 36px), (max-width: 1050px) calc(100vw - 48px), 43vw">
-          <img src="portrait-sitoramo.png" width="1106" height="1422" alt="Ситорамо Мирзомамадова, юрист" fetchpriority="high">
-        </picture>
-      </figure>
     </section>
 
-    <section class="services" id="services" aria-labelledby="services-title">
-      <div class="shell">
-        <div class="section-head"><p class="section-label on-light">Услуги</p><h2 id="services-title">С чем можно обратиться</h2></div>
+    <div class="office-strip">
+      <div class="shell strip-inner">
+        <strong>Кабинет в ТЦ «Таганский ряд»</strong>
+        <span class="strip-detail">ул. Техническая, 19 · <span>первая очередь, вход №&nbsp;11</span></span>
+        <a class="text-link" href="#contacts">Как добраться</a>
+      </div>
+    </div>
+
+    <section class="services shell" id="services" aria-labelledby="services-title">
+      <div class="services-layout">
+        <div class="services-heading">
+          <h2 id="services-title">Услуги</h2>
+          <p>Выберите, с чем нужна помощь.</p>
+        </div>
         <div class="service-list">
-          <article class="service"><span class="service-num">01</span><h3>Консультация</h3><p>Устная или письменная консультация по вашей ситуации и документам.</p></article>
-          <article class="service"><span class="service-num">02</span><h3>Договоры</h3><p>Подготовка и проверка договоров для личных и предпринимательских задач.</p></article>
-          <article class="service"><span class="service-num">03</span><h3>Досудебное урегулирование</h3><p>Претензии, ответы на претензии и другие документы для урегулирования спора без суда.</p></article>
-          <article class="service"><span class="service-num">04</span><h3>Судебные документы</h3><p>Иски, возражения, заявления и ходатайства для суда.</p></article>
-          <article class="service"><span class="service-num">05</span><h3>Обращения в государственные органы</h3><p>Заявления, жалобы, ходатайства и запросы, в том числе обращения в ФССП.</p></article>
-          <article class="service"><span class="service-num">06</span><h3>Помощь с электронными сервисами</h3><p>Регистрация на Госуслугах, заполнение форм и подача документов через ГАС «Правосудие» и сервисы ФССП.</p></article>
+          <details class="service" open>
+            <summary><span class="service-name">Консультации</span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>Разберу вашу ситуацию и документы, объясню возможные варианты и с чего начать. Консультация может быть устной или письменной.</p>
+          </details>
+          <details class="service">
+            <summary><span class="service-name">Договоры</span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>Составлю договор или проверю его перед подписанием. Покажу, какие условия стоит уточнить в договоре аренды, подряда или участия в долевом строительстве (ДДУ).</p>
+          </details>
+          <details class="service">
+            <summary><span class="service-name">Урегулирование споров без суда</span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>Подготовлю претензию или ответ на неё, помогу провести переговоры. Составлю соглашение, например о сроках возврата долга или об устранении застройщиком недостатков в квартире.</p>
+          </details>
+          <details class="service">
+            <summary><span class="service-name">Документы для суда</span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>Подготовлю иск, возражения, заявление или ходатайство. Если стороны договорились в ходе дела, составлю проект мирового соглашения для утверждения судом.</p>
+          </details>
+          <details class="service">
+            <summary><span class="service-name">Обращения в государственные органы</span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>Помогу составить заявление, жалобу или запрос, в том числе обращение к судебным приставам.</p>
+          </details>
+          <details class="service">
+            <summary><span class="service-name">Регистрация ИП и уведомления</span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>Помогу подготовить документы для регистрации или закрытия ИП, а также уведомление в Роскомнадзор об обработке персональных данных.</p>
+          </details>
+          <details class="service">
+            <summary><span class="service-name">Помощь с электронными сервисами</span><span class="toggle" aria-hidden="true"></span></summary>
+            <p>Помогу зарегистрироваться на Госуслугах, заполнить электронные формы и подать документы через ГАС «Правосудие» или сервисы ФССП.</p>
+          </details>
         </div>
-        <p class="services-note">Перечень не закрытый: можно обратиться и с другим правовым вопросом.</p>
       </div>
+      <aside class="inquiry" aria-labelledby="other-service-title">
+        <div>
+          <h3 id="other-service-title">Не нашли нужную услугу?</h3>
+          <p>Напишите мне или позвоните. Расскажите о своей ситуации, и я подскажу, чем могу помочь.</p>
+        </div>
+        <div class="inquiry-actions">
+          <a class="action action-ink" href="https://wa.me/79014381255" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp">WhatsApp</a>
+          <a class="action action-line" href="https://t.me/+79014381255?profile" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">Telegram</a>
+          <a class="text-link" href="tel:+79014381255">Позвонить +7 (901) 438-12-55</a>
+        </div>
+      </aside>
     </section>
 
-    <section class="profile" id="profile" aria-labelledby="profile-title">
-      <div class="profile-grid shell">
-        <aside class="profile-aside" aria-label="Образование">
-          <dl class="profile-facts">
-            <div class="profile-fact"><dt>Образование</dt><dd>Уральский государственный юридический университет имени В. Ф. Яковлева</dd></div>
+    <div class="work-band">
+      <div class="shell work-layout">
+        <section id="profile" aria-labelledby="profile-title">
+          <h2 id="profile-title">Обо мне</h2>
+          <p class="profile-name">Ситорамо Мирзомамадова</p>
+          <p class="profile-text">При проверке договора я показываю, как его условия повлияют на оплату, сроки и ответственность. Если спор уже возник, разберём, что можно потребовать и какими документами подтвердить вашу позицию.</p>
+          <dl class="education">
+            <dt>Образование</dt>
+            <dd>Уральский государственный юридический университет имени В. Ф. Яковлева</dd>
           </dl>
-        </aside>
-        <div class="profile-main">
-          <p class="section-label on-light">Обо мне</p>
-          <h2 id="profile-title">Ситорамо Мирзомамадова</h2>
-          <div class="profile-text">
-            <p class="profile-lead">Работаю с правовыми вопросами граждан и предпринимателей.</p>
-            <p>Консультирую, составляю документы и помогаю работать с электронными сервисами.</p>
-          </div>
-        </div>
+        </section>
+        <section class="process" id="process" aria-labelledby="process-title">
+          <h2 id="process-title">Как проходит работа</h2>
+          <ol class="steps">
+            <li><div><h3>Вы рассказываете, что произошло</h3><p>Для начала достаточно нескольких предложений. Если есть важный срок, укажите его сразу.</p></div></li>
+            <li><div><h3>Согласуем задачу, цену и срок</h3><p>Я уточню детали и подскажу, какие документы понадобятся.</p></div></li>
+            <li><div><h3>Я выполняю согласованную работу</h3><p>Проведу консультацию, подготовлю документ или помогу с электронной подачей. Обсудим, что делать дальше.</p></div></li>
+          </ol>
+        </section>
       </div>
-    </section>
-
-    <section class="process" id="process" aria-labelledby="process-title">
-      <div class="shell">
-        <div class="process-head">
-          <div><p class="section-label on-light">Порядок работы</p><h2 id="process-title">Как проходит работа</h2></div>
-          <p class="process-note">Стоимость и срок согласуем до начала работы.</p>
-        </div>
-        <ol class="steps">
-          <li class="step"><span class="step-num">01</span><h3>Вы описываете ситуацию</h3><p>Кратко рассказываете, что произошло, и присылаете документы. Если есть срок, указываете его сразу.</p></li>
-          <li class="step"><span class="step-num">02</span><h3>Мы согласуем задачу</h3><p>Определяем, что именно нужно сделать; я называю стоимость и срок.</p></li>
-          <li class="step"><span class="step-num">03</span><h3>Я выполняю работу</h3><p>Провожу консультацию, готовлю документ или помогаю с электронным сервисом.</p></li>
-        </ol>
-      </div>
-    </section>
+    </div>
 
     <section class="contacts" id="contacts" aria-labelledby="contacts-title">
       <div class="contact-grid shell">
-        <div class="contact-copy">
-          <p class="section-label">Контакты</p>
+        <div>
           <h2 id="contacts-title">Связаться</h2>
-          <p>Напишите в WhatsApp или Telegram и кратко опишите ситуацию. Я уточню детали, затем согласуем стоимость и срок работы.</p>
-        </div>
-        <div class="contact-card" aria-label="Телефон и мессенджеры">
-          <p class="contact-caption">WhatsApp · Telegram</p>
-          <p class="contact-phone">+7 (901) 438-12-55</p>
+          <p class="contact-intro">Позвоните или напишите в удобный мессенджер, чтобы обсудить ваш вопрос.</p>
+          <a class="contact-phone" href="tel:+79014381255" aria-label="Позвонить по номеру +7 (901) 438-12-55">+7 (901) 438-12-55</a>
           <div class="contact-actions">
-            <a class="contact-action" href="https://wa.me/79014381255" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span aria-hidden="true">↗</span></a>
-            <a class="contact-action" href="https://t.me/+79014381255?profile" target="_blank" rel="noopener noreferrer"><span>Telegram</span><span aria-hidden="true">↗</span></a>
+            <a class="action action-gold" href="https://wa.me/79014381255" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a class="action action-line" href="https://t.me/+79014381255?profile" target="_blank" rel="noopener noreferrer">Telegram</a>
           </div>
+        </div>
+        <div class="office-card">
+          <p>Адрес кабинета</p>
+          <h3>ТЦ «Таганский ряд»</h3>
+          <address>Екатеринбург, ул. Техническая, 19<br>Первая очередь, вход №&nbsp;11</address>
+          <a class="text-link" href="https://yandex.com/maps/org/taganskiy_ryad/1126979582/" target="_blank" rel="noopener noreferrer">ТЦ на Яндекс Картах</a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer><div class="footer shell"><p>© 2026 Ситорамо Мирзомамадова · Юрист</p><a href="#top">Наверх ↑</a></div></footer>
+  <footer class="footer">
+    <div class="shell"><p>© 2026 Ситорамо Мирзомамадова · Юрист</p><a href="#top">Наверх</a></div>
+  </footer>
 </body>
 </html>
