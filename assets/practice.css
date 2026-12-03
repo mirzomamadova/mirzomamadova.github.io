@@ -90,9 +90,24 @@ h1 { font: 400 clamp(2.65rem, 4.04vw, 4rem)/1.15 var(--display); letter-spacing:
 .text-link { font-weight: 600; text-decoration: underline; text-decoration-color: #ab9170; text-underline-offset: .27em; text-decoration-thickness: 1px; }
 .text-link:hover { text-decoration-thickness: 2px; }
 .hero-note { margin-top: .85rem; font-size: .89rem; color: var(--muted); }
-.portrait { width: min(100%, clamp(12rem, 21vw, 18rem)); justify-self: center; }
+.portrait { width: min(100%, clamp(12rem, 21vw, 18rem)); justify-self: center; position: relative; isolation: isolate; }
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -38% -18%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 49% 36% at 54% 74%, #131112ed 10%, #151213bb 40%, #15121355 70%, transparent 100%);
+}
 .portrait picture, .portrait img { display: block; }
+.portrait picture {
+  -webkit-mask: url(portrait-transition.png) center / 100% 100% no-repeat;
+  mask: url(portrait-transition.png) center / 100% 100% no-repeat;
+}
 .portrait img { width: 100%; height: auto; }
+@media (min-width: 721px) {
+  .portrait { align-self: end; margin-bottom: clamp(1.75rem, 3.2vw, 3rem); }
+}
 
 .office-strip { background: #101215; border-bottom: 1px solid #39352e; }
 .strip-inner { display: flex; align-items: center; gap: .3rem 1.5rem; min-height: 4rem; padding-block: .55rem; }
